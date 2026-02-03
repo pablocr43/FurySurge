@@ -1,0 +1,38 @@
+/* ===== FOOTER ===== */
+footer {
+  margin-top: 70px;
+  background: #0b0d10;
+  border-top: 1px solid #1f2329;
+  padding: 40px 24px;
+}
+
+.footer-box {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 30px;
+}
+
+footer h3 {
+  margin: 0 0 10px;
+  color: #ffd100;
+  font-size: 16px;
+}
+
+footer p, footer a {
+  font-size: 14px;
+  color: #9aa1ac;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 6px;
+}
+
+footer a:hover { color: #fff; }
+
+.copyright {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color: #666;
+}

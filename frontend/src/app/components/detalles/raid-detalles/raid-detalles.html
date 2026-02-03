@@ -1,0 +1,141 @@
+<div class="main-layout">
+  <!-- Raid Banner -->
+  <div class="raid-banner">
+    <div class="raid-icon-large">✝</div>
+    <div class="raid-info">
+      <h1>{{ raid()?.nombre }}</h1>
+      <p class="raid-subtitle">"{{ raid()?.introduccion }}"</p>
+      <div class="raid-details">
+        <div class="detail-item">
+          <div class="detail-label">Nivel</div>
+          <div class="detail-value">60</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Jefes</div>
+          <div class="detail-value">{{ bossesOfRaid.length }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Tipo</div>
+          <div class="detail-value">{{ raid()?.tipo }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Dificultad</div>
+          <div class="raid-difficulty"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Sidebar -->
+  <aside class="left-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Raids Classic</div>
+      @for (r of instanceService.raids(); track r.id) {
+      <a [routerLink]="['/raid', r.id]" class="sidebar-link" [class.active]="r.id === raid()?.id">
+        {{ r.nombre }}
+      </a>
+      }
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Guías Relacionadas</div>
+      <a class="sidebar-link">Guía de Preparación</a>
+      <a class="sidebar-link">Consumibles Requeridos</a>
+      <a class="sidebar-link">Composición Óptima</a>
+      <a class="sidebar-link">Loot Table Completo</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Description Section -->
+    <section class="raid-section">
+      <div class="section-header">
+        <span class="section-header-icon">📖</span>
+        Descripción de la Raid
+      </div>
+      <div class="section-content">
+        <div class="raid-description">
+          <p>{{ raid()?.introduccion }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bosses Section -->
+    <section class="raid-section">
+      <div class="section-header">
+        <span class="section-header-icon">👑</span>
+        Jefes
+      </div>
+      <div class="section-content">
+        <div class="bosses-grid">
+          @for (boss of bossesOfRaid; track boss.id) {
+          <div class="boss-card">
+            <div class="boss-header" style="border-bottom-color: var(--raid-color);">
+              <div class="boss-icon">💀</div>
+              <div class="boss-info">
+                <h3>{{ boss.nombre }}</h3>
+                <div class="boss-wing" style="color: var(--raid-color);">Boss</div>
+              </div>
+            </div>
+            <div class="boss-content">
+              <p>Boss de {{ raid()?.nombre }}</p>
+              <div class="boss-abilities">
+                <span class="ability-tag">Boss</span>
+                <span class="ability-tag">Elite</span>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Loot Section -->
+    <section class="raid-section">
+      <div class="section-header">
+        <span class="section-header-icon">💎</span>
+        Botín Destacado
+      </div>
+      <div class="section-content">
+        <div class="loot-categories">
+          @for (boss of bossesOfRaid; track boss.id) {
+          @if (getItemsByBoss(boss.id).length > 0) {
+          <div class="loot-category">
+            <h3>{{ boss.nombre }} Loot</h3>
+            <div class="loot-list">
+              @for (item of getItemsByBoss(boss.id); track item.id) {
+              <div class="loot-item">
+                <div class="loot-icon">🎒</div>
+                <div class="loot-info">
+                  <h4>{{ item.nombre }}</h4>
+                  <p>Item Nivel {{ item.itemLevel }}</p>
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+          }
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right Sidebar -->
+  <aside class="right-sidebar">
+    <!-- Stats Widget -->
+    <div class="widget">
+      <div class="widget-header">Información</div>
+      <div class="widget-content">
+        <div class="requirement-item">
+          <span class="req-label">Nombre</span>
+          <span class="req-value">{{ raid()?.nombre }}</span>
+        </div>
+        <div class="requirement-item">
+          <span class="req-label">Jefes</span>
+          <span class="req-value">{{ bossesOfRaid.length }}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>

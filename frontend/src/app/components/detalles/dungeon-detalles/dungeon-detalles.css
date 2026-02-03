@@ -1,0 +1,459 @@
+:host {
+    display: block;
+    --bg-dark: #1a1a1a;
+    --bg-darker: #0f0f0f;
+    --bg-lighter: #252525;
+    --bg-card: #2a2a2a;
+    --accent-green: #1eff00;
+    --accent-blue: #3b82f6;
+    --accent-gold: #ffd700;
+    --text-primary: #f5f5f5;
+    --text-secondary: #b0b0b0;
+    --text-dim: #808080;
+    --border-color: #404040;
+    --raid-color: #3b82f6;
+    /* Blue for dungeons? Or keep purple? Let's use blue/generic or matching user theme. User used purple but the banner gradient has blue. Let's keep consistent variables but maybe change primary color if desired. User asked for "design of dungeon and raid details", implied matching/unified design. I'll stick to the provided colors. */
+    --wing-wrath: #FF5555;
+    --wing-plague: #55FF55;
+    --wing-spider: #FFFF55;
+    --wing-death: #5555FF;
+}
+
+.main-layout {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 250px 1fr 300px;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+}
+
+/* Raid/Dungeon Banner */
+.raid-banner {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, rgba(85, 85, 255, 0.1) 0%, rgba(163, 48, 201, 0.1) 50%, rgba(85, 255, 85, 0.1) 100%);
+    border: 1px solid var(--raid-color);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.raid-banner::before {
+    content: '⚔️';
+    position: absolute;
+    right: -50px;
+    top: -50px;
+    font-size: 300px;
+    opacity: 0.05;
+    transform: rotate(15deg);
+}
+
+.raid-icon-large {
+    font-size: 5rem;
+    min-width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-darker);
+    border-radius: 50%;
+    border: 3px solid var(--raid-color);
+    z-index: 1;
+}
+
+.raid-info h1 {
+    font-size: 2.5rem;
+    color: var(--raid-color);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+    z-index: 1;
+    position: relative;
+    margin-top: 0;
+}
+
+.raid-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    font-style: italic;
+    z-index: 1;
+    position: relative;
+}
+
+.raid-details {
+    display: flex;
+    gap: 2rem;
+    z-index: 1;
+    position: relative;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.detail-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.detail-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.raid-difficulty {
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    background: #3b82f6;
+    color: var(--bg-dark);
+}
+
+/* Left Sidebar */
+.left-sidebar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    height: fit-content;
+    position: sticky;
+    top: 80px;
+}
+
+.sidebar-section {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-section:last-child {
+    border-bottom: none;
+}
+
+.sidebar-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--raid-color);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-link {
+    display: block;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.4rem 0;
+    font-size: 13px;
+    transition: all 0.2s;
+    padding-left: 0.5rem;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+}
+
+.sidebar-link:hover {
+    color: var(--text-primary);
+    padding-left: 0.8rem;
+    border-left-color: var(--raid-color);
+}
+
+.sidebar-link.active {
+    color: var(--raid-color);
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    min-width: 0;
+}
+
+/* Raid Sections */
+.raid-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.section-header {
+    background: var(--bg-lighter);
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    color: var(--raid-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-header-icon {
+    font-size: 1.2rem;
+}
+
+.section-content {
+    padding: 1.5rem;
+}
+
+/* Description Section */
+.raid-description {
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.raid-description p {
+    margin-bottom: 1rem;
+}
+
+/* Bosses Section */
+.bosses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+}
+
+.boss-card {
+    background: var(--bg-lighter);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.boss-card:hover {
+    transform: translateY(-5px);
+}
+
+.boss-header {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 2px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.boss-icon {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-dark);
+    border-radius: 50%;
+}
+
+.boss-info h3 {
+    font-size: 18px;
+    margin-bottom: 0.2rem;
+    color: var(--text-primary);
+    margin-top: 0;
+}
+
+.boss-wing {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.boss-content {
+    padding: 1rem;
+}
+
+.boss-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.boss-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.boss-abilities {
+    margin-top: 1rem;
+}
+
+.ability-tag {
+    display: inline-block;
+    background: var(--bg-dark);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Loot Section */
+.loot-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.loot-category {
+    background: var(--bg-lighter);
+    border-radius: 4px;
+    padding: 1rem;
+}
+
+.loot-category h3 {
+    font-size: 14px;
+    color: var(--raid-color);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.loot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.loot-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.5rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+}
+
+.loot-item:hover {
+    background: rgba(163, 48, 201, 0.1);
+}
+
+.loot-icon {
+    font-size: 1.2rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+.loot-info h4 {
+    font-size: 13px;
+    margin-bottom: 0.2rem;
+    margin-top: 0;
+}
+
+.loot-info p {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin: 0;
+}
+
+/* Right Sidebar */
+.right-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.widget {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.widget-header {
+    background: var(--bg-lighter);
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--raid-color);
+}
+
+.widget-content {
+    padding: 1rem;
+}
+
+/* Requirements Widget */
+.requirement-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.requirement-item:last-child {
+    border-bottom: none;
+}
+
+.req-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.req-value {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .left-sidebar,
+    .right-sidebar {
+        display: none;
+    }
+
+    .bosses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .loot-categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .raid-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .raid-details {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">FurySurge</a>
+
+    <div class="collapse navbar-collapse show">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
+        <!-- CLASES -->
+        <li class="nav-item dropdown" [class.show]="activeDropdown === 'classes'">
+          <a class="nav-link dropdown-toggle text-white fw-bold" role="button" (click)="toggleDropdown('classes')">
+            Classes
+          </a>
+          <ul class="dropdown-menu glass-dropdown" [class.show]="activeDropdown === 'classes'">
+            @for (c of classes(); track c.id) {
+            <li>
+              <a class="dropdown-item text-light" [routerLink]="['/class', c.id]" (click)="closeDropdown()">
+                {{ c.nombre }}
+              </a>
+            </li>
+            }
+          </ul>
+        </li>
+
+        <!-- PROFESIONES -->
+        <li class="nav-item dropdown" [class.show]="activeDropdown === 'professions'">
+          <a class="nav-link dropdown-toggle text-white fw-bold" role="button" (click)="toggleDropdown('professions')">
+            Professions
+          </a>
+          <ul class="dropdown-menu glass-dropdown" [class.show]="activeDropdown === 'professions'">
+            @for (p of professions(); track p.id) {
+            <li>
+              <a class="dropdown-item text-light" [routerLink]="['/profession', p.id]" (click)="closeDropdown()">
+                {{ p.nombre }}
+              </a>
+            </li>
+            }
+          </ul>
+        </li>
+
+        <!-- DUNGEONS -->
+        <li class="nav-item dropdown" [class.show]="activeDropdown === 'dungeons'">
+          <a class="nav-link dropdown-toggle text-white fw-bold" role="button" (click)="toggleDropdown('dungeons')">
+            Dungeons
+          </a>
+          <ul class="dropdown-menu glass-dropdown" [class.show]="activeDropdown === 'dungeons'">
+            @for (d of dungeons(); track d.nombre) {
+            <li>
+              <a class="dropdown-item text-light" [routerLink]="['/dungeon', d.id]" (click)="closeDropdown()">
+                {{ d.nombre }}
+              </a>
+            </li>
+            }
+          </ul>
+        </li>
+
+        <!-- RAIDS -->
+        <li class="nav-item dropdown" [class.show]="activeDropdown === 'raids'">
+          <a class="nav-link dropdown-toggle text-white fw-bold" role="button" (click)="toggleDropdown('raids')">
+            Raids
+          </a>
+          <ul class="dropdown-menu glass-dropdown" [class.show]="activeDropdown === 'raids'">
+            @for (r of raids(); track r.nombre) {
+            <li>
+              <a class="dropdown-item text-light" [routerLink]="['/raid', r.id]" (click)="closeDropdown()">
+                {{ r.nombre }}
+              </a>
+            </li>
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

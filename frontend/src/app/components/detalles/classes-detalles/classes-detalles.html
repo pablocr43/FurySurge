@@ -1,0 +1,194 @@
+<div class="main-layout">
+  <!-- Class Banner -->
+  <div class="raid-banner">
+    <div class="raid-icon-large">
+      <img [src]="clase()?.icono" alt="" style="width: 80px; height: 80px; border-radius: 50%;">
+      <!-- Fallback or dynamic icon if needed -->
+    </div>
+    <div class="raid-info">
+      <h1>{{ clase()?.nombre }}</h1>
+      <p class="raid-subtitle">"Maestro de {{ clase()?.nombre }}..."</p>
+      <div class="raid-details">
+        <div class="detail-item">
+          <div class="detail-label">Rol</div>
+          <div class="detail-value">{{ clase()?.rol }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Recurso</div>
+          <div class="detail-value">{{ clase()?.recurso }}</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-label">Armadura</div>
+          <div class="detail-value">{{ clase()?.tipoArmadura }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Sidebar (Class Navigation) -->
+  <aside class="left-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Clases</div>
+      @for (c of classService.classes(); track c.id) {
+      <a [routerLink]="['/class', c.id]" class="sidebar-link" [class.active]="c.id === clase()?.id">
+        {{ c.nombre }}
+      </a>
+      }
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Guías de Clase</div>
+      <a class="sidebar-link">BiS Gear</a>
+      <a class="sidebar-link">Rotación PvE</a>
+      <a class="sidebar-link">Macros Útiles</a>
+      <a class="sidebar-link">Addons Recomendados</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Spells Section -->
+    <section class="raid-section">
+      <div class="section-header">
+        <span class="section-header-icon">✨</span>
+        Habilidades Principales
+      </div>
+      <div class="section-content">
+        <div class="spells-list">
+          @for (spell of clase()?.listaSpells; track spell.id) {
+          <div class="spell-item">
+            <div class="spell-header">
+              <span class="spell-name">{{ spell.nombre }}</span>
+              <div class="spell-cost">
+                <span>{{ spell.coste }} {{ spell.tipoCoste }}</span>
+                <span class="ms-2 text-info">{{ spell.casteo }}s</span>
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Talent Trees -->
+    <section class="raid-section">
+      <div class="section-header">
+        <span class="section-header-icon">🌳</span>
+        Calculadora de Talentos
+      </div>
+      <div class="section-content">
+
+        <div class="row g-2">
+          @for (spec of clase()?.listaSpecs; track $index) {
+          <div class="col-md-4">
+            <div class="spec-container">
+              <div class="spec-header" [class]="'spec-header-' + getSpecColor($index)">
+                <h5>{{ spec.nombre }} <span class="text-muted small">({{
+                    spec.listaTalentos.length }})</span></h5>
+                <span class="badge bg-dark">{{ getPuntosEspecializacion(spec.id) }} pts</span>
+              </div>
+
+              <div class="spec-body">
+                <!-- Talentos por fila -->
+                @for (row of getFilasTalentos(spec); track $index) {
+                <div class="talent-row">
+                  @for (talento of row; track $index) {
+                  <!-- Talent Node -->
+                  <div class="talent-node-wrapper" [style.grid-column]="getSafeColumn(talento.columna)">
+                    <div class="talent-node" [class.maxed]="getPuntosTalento(talento.id) === talento.puntosMaximos"
+                      [class.active]="getPuntosTalento(talento.id) > 0" (click)="asignarPunto(talento.id, spec.id)"
+                      (contextmenu)="quitarPunto(talento.id, spec.id); $event.preventDefault()">
+
+                      <!-- Icon/Points Overlay -->
+                      <div class="talent-points-overlay">
+                        {{ getPuntosTalento(talento.id) }}/{{ talento.puntosMaximos }}
+                      </div>
+
+                      <div class="talent-icon-placeholder"></div>
+                      <!-- Image would go here if available -->
+                      
+                      <!-- Tooltip (Custom HTML implementation) -->
+                      <div class="talent-tooltip">
+                        <div class="tooltip-header">{{ talento.nombre }}</div>
+                        <div class="tooltip-body">{{ talento.descripcion }}</div>
+                        <div class="tooltip-footer">
+                          <span class="text-warning">Rank {{ getPuntosTalento(talento.id) }}/{{ talento.puntosMaximos
+                            }}</span>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="talent-name">{{ talento.nombre }}</div>
+                  </div>
+                  }
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+          }
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Right Sidebar (Build Summary) -->
+  <aside class="right-sidebar">
+    <!-- Points Widget -->
+    <div class="widget">
+      <div class="widget-header">Puntos de Talento</div>
+      <div class="widget-content text-center">
+        <div class="fs-1 fw-bold" [class.text-success]="puntosRestantes() > 0"
+          [class.text-danger]="puntosRestantes() === 0">
+          {{ puntosRestantes() }}
+        </div>
+        <div class="text-secondary small uppercase">Disponibles</div>
+        <div class="text-muted small mt-1">/ {{ puntosTotales }} Total</div>
+
+        <button class="btn btn-outline-danger w-100 mt-3 btn-sm" (click)="resetBuild()">
+          Resetear Build
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary Widget -->
+    <div class="widget">
+      <div class="widget-header">Resumen</div>
+      <div class="widget-content">
+        @for (spec of clase()?.listaSpecs; track spec.id; let i = $index) {
+        @if (getPuntosEspecializacion(spec.id) > 0) {
+        <div class="mb-3">
+          <h6 [class]="'text-' + getSpecColor(i)" class="border-bottom border-secondary pb-1 mb-2">
+            {{ spec.nombre }} ({{ getPuntosEspecializacion(spec.id) }})
+          </h6>
+          <ul class="list-unstyled small ps-2">
+            @for (talento of spec.listaTalentos; track talento.id) {
+            @if (getPuntosTalento(talento.id) > 0) {
+            <li class="d-flex justify-content-between text-secondary">
+              <span>{{ talento.nombre }}</span>
+              <span class="text-light">{{ getPuntosTalento(talento.id) }}</span>
+            </li>
+            }
+            }
+          </ul>
+        </div>
+        }
+        }
+      </div>
+    </div>
+
+    <!-- Export Widget -->
+    <div class="widget">
+      <div class="widget-header">Compartir</div>
+      <div class="widget-content">
+        <div class="input-group input-group-sm mb-2">
+          <input type="text" class="form-control bg-dark text-secondary border-secondary" [value]="generarCodigoBuild()"
+            readonly>
+          <button class="btn btn-outline-primary" (click)="copiarCodigo()">Copy</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>

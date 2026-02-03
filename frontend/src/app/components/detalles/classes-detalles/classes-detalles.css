@@ -1,0 +1,363 @@
+:host {
+  display: block;
+  --bg-dark: #1a1a1a;
+  --bg-darker: #0f0f0f;
+  --bg-lighter: #252525;
+  --bg-card: #2a2a2a;
+  --text-primary: #f5f5f5;
+  --text-secondary: #b0b0b0;
+  --text-dim: #808080;
+  --border-color: #404040;
+  --raid-color: #ff3366;
+
+  /* Talent Colors */
+  --talent-border: #444;
+  --talent-active: #ffd700;
+  --talent-max: #1eff00;
+}
+
+.main-layout {
+  font-family: 'Open Sans', sans-serif;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 220px 1fr 250px;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+
+/* Banner */
+.raid-banner {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(255, 51, 102, 0.1) 0%, rgba(85, 85, 255, 0.1) 100%);
+  border: 1px solid var(--raid-color);
+  border-radius: 4px;
+  padding: 1.5rem;
+  /* Reduced padding */
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+}
+
+.raid-image img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid var(--raid-color);
+}
+
+.raid-info h1 {
+  font-size: 2rem;
+  margin: 0;
+  color: var(--raid-color);
+  text-shadow: 0 0 10px rgba(255, 51, 102, 0.3);
+}
+
+.raid-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+.raid-details {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+/* Sidebars */
+.left-sidebar,
+.right-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.sidebar-section {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--raid-color);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.sidebar-link:hover {
+  padding-left: 0.8rem;
+  border-left-color: var(--raid-color);
+  color: var(--text-primary);
+}
+
+/* Main Sections */
+.raid-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.section-header {
+  background: var(--bg-lighter);
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--raid-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-content {
+  padding: 1rem;
+}
+
+/* Spells List */
+.spells-list {
+  display: flex;
+  flex-wrap: wrap;
+  /* Allow wrapping to prevent overflow */
+  gap: 0.8rem;
+}
+
+.spell-item {
+  background: var(--bg-lighter);
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  flex: 1 1 200px;
+  /* Grow to fill, min 200px */
+  max-width: 100%;
+  /* Ensure it wraps */
+  display: flex;
+  align-items: center;
+}
+
+.spell-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+
+.spell-name {
+  font-weight: 600;
+  color: #ffd700;
+  /* Gold for names */
+  font-size: 13px;
+}
+
+.spell-cost {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+/* -----------------------------
+   TALENT UI - Smaller
+   ----------------------------- */
+.spec-container {
+  background: #111;
+  border: 1px solid #444;
+  border-radius: 6px;
+  /* Removed overflow: hidden to prevent clipping of content */
+  height: 100%;
+}
+
+.spec-header {
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+}
+
+.spec-header h5 {
+  margin: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.spec-body {
+  padding: 0.5rem;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  /* Adjusted used grid size */
+  background-position: center top;
+  /* Ensure content renders even if empty? */
+  min-height: 200px;
+}
+
+.talent-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+  justify-items: center;
+  width: 100%;
+}
+
+.talent-node-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Smaller Nodes */
+.talent-node {
+  width: 32px;
+  /* Reduced from 42px */
+  height: 32px;
+  background: #222;
+  border: 1px solid #555;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.talent-node:hover {
+  border-color: #fff;
+  transform: scale(1.1);
+  z-index: 10;
+}
+
+.talent-node.active {
+  border-color: var(--talent-active);
+}
+
+.talent-node.maxed {
+  border-color: var(--talent-max);
+}
+
+.talent-points-overlay {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: #000;
+  color: #fff;
+  font-size: 9px;
+  padding: 0 3px;
+  border-radius: 2px;
+  border: 1px solid #666;
+  z-index: 2;
+  font-weight: bold;
+}
+
+.talent-node.active .talent-points-overlay {
+  border-color: var(--talent-active);
+  color: var(--talent-active);
+}
+
+.talent-node.maxed .talent-points-overlay {
+  border-color: var(--talent-max);
+  color: var(--talent-max);
+}
+
+.talent-name {
+  display: block;
+  font-size: 9px;
+  color: #888;
+  margin-top: 2px;
+  text-align: center;
+  max-width: 45px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* User wanted small, hiding name helps */
+
+/* Tooltip */
+.talent-tooltip {
+  width: 220px;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 10, 15, 0.98);
+  border: 1px solid #555;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  position: absolute;
+  pointer-events: none;
+  transition: 0.1s;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+}
+
+.talent-node:hover .talent-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltip-header {
+  padding: 6px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #fff;
+  border-bottom: 1px solid #333;
+}
+
+.tooltip-body {
+  padding: 8px;
+  font-size: 11px;
+  color: #ccc;
+}
+
+.tooltip-footer {
+  padding: 4px 8px;
+  text-align: right;
+  border-top: 1px solid #333;
+  font-size: 10px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .main-layout {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .right-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .left-sidebar {
+    display: none;
+  }
+}
